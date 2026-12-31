@@ -13,7 +13,21 @@ export async function POST(request: Request) {
   let rawBody: unknown;
   try {
     rawBody = await request.json();
-  } catch {
+  } catch (error) {
+    const errorCode =
+      error &&
+      typeof error === "object" &&
+      "code" in error &&
+      typeof error.code === "string"
+        ? error.code
+        : undefined;
+
+    console.error("[api/auth/login] Internal authentication error", {
+      name: error instanceof Error ? error.name : "UnknownError",
+      message: error instanceof Error ? error.message : "Non-Error thrown",
+      ...(errorCode ? { code: errorCode } : {}),
+    });
+
     return NextResponse.json(
       errorResponse("INVALID_JSON", "Format request JSON tidak valid."),
       { status: 400 }
