@@ -1,0 +1,2 @@
+ALTER TABLE employees
+  ADD COLUMN nik VARCHAR(20) NULL AFTER nip;

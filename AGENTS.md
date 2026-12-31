@@ -1,0 +1,31 @@
+# AGENTS.md — Sistem Informasi Keluarga Pegawai merupakan subsistem yang m
+
+> Project Idea: Sistem Informasi Keluarga Pegawai merupakan subsistem yang mendukung Sistem Informasi Personalia dalam pengelolaan data keluarga pegawai. Sistem ini berfungsi untuk mencatat, memperbarui, dan menyediakan informasi keluarga pegawai berdasarkan data pegawai yang diperoleh dari subsistem personalia. Ketika pengguna memilih atau memasukkan NIP pegawai, sistem akan menampilkan data pegawai yang telah tersedia, seperti nama, jenis kelamin, status perkawinan, tempat lahir, dan tanggal lahir. Selanjutnya, pengguna dapat mencatat informasi keluarga, seperti data pasangan, anak, perubahan status perkawinan, kelahiran anak, perceraian, maupun anggota keluarga yang sudah tidak aktif. Data keluarga yang selalu diperbarui ini kemudian menjadi sumber informasi bagi subsistem BPJS dan subsistem Penggajian untuk menentukan kepesertaan, tunjangan keluarga, serta kebutuhan administrasi lainnya.
+> Tech Stack: Next.js, MySQL, Vercel
+> Note: `CLAUDE.md` imports this file (`@AGENTS.md`) as the single source of truth.
+
+## 1. Build, Test & Run Commands
+- **Frontend / Node Install**: `npm install` (atau `pnpm install` jika memakai `pnpm-lock.yaml`).
+- **Dev Server**: `npm run dev`
+- **Build & Typecheck**: `npx tsc --noEmit && npm run build`
+- **Test & Lint**: `npm test && npm run lint`
+
+## 2. Code Conventions & Architecture
+- Pisahkan tanggung jawab antar layer (handler/route, business logic/service, dan data access/repository) agar mudah diuji.
+- Validasi semua input pengguna di API boundary (server-side) dan kembalikan pesan error yang jelas tanpa membocorkan stack trace internal.
+- Gunakan penamaan file, tipe, dan variabel yang konsisten dengan struktur folder yang sudah ada di repository.
+- Tulis kode ringkas, modular, dan hindari duplikasi logika (ekstrak helper jika pola berulang).
+- Di Next.js App Router, utamakan Server Components secara default dan gunakan `'use client'` hanya untuk komponen interaktif.
+
+## 3. Aturan "Jangan Lakukan X" (Guardrails)
+- **Jangan kerjakan fitur di luar scope**: Selalu cek bagian *Batasan Scope* dan *Non-Goals* di `docs/PRD.md` sebelum menambah modul baru.
+- **Jangan ubah tech stack atau arsitektur** yang sudah dikunci di `docs/architecture.md` tanpa persetujuan eksplisit.
+- **Jangan hardcode secret, API key, atau credential** di source code; selalu gunakan environment variable.
+- **Jangan lewati validasi atau hapus test** hanya agar build terlihat hijau.
+- **Jangan baca semua dokumen sekaligus**: Muat file di `docs/` dan `SKILL.md` secara *on-demand* hanya saat dibutuhkan task aktif.
+
+## 4. Project Knowledge Index (LOAD ON-DEMAND)
+Do NOT read all files at once. Read specific documents only when needed for the active task:
+- **Product Requirements, Scope & Non-Goals**: Read `docs/PRD.md` when planning features, checking user flows, or verifying what is in-scope vs non-goals.
+- **User Flow**: Read `docs/feature-map.md` when building screens, navigation, and user-facing logic.
+- **Architecture Guidelines**: Read `docs/architecture.md` before writing code to follow stack decisions and specifications.
