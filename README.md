@@ -67,6 +67,7 @@ Konfigurasi yang dibaca aplikasi:
 | `MYSQL_USER` | Pengguna MySQL. |
 | `MYSQL_PASSWORD` | Kata sandi MySQL. |
 | `MYSQL_DATABASE` | Nama database; default `sisfor_keluarga`. |
+| `TIDB_ENABLE_SSL` | Isi `true` untuk mengaktifkan TLS, misalnya saat memakai endpoint publik TiDB Cloud Starter/Essential. Default tidak aktif agar setup MySQL lokal tetap sederhana. |
 | `AUTH_SECRET` | Secret untuk menandatangani dan memverifikasi sesi; wajib diisi saat autentikasi digunakan. |
 | `SESSION_COOKIE_NAME` | Nama cookie sesi; default `sisfor_keluarga_session`. |
 

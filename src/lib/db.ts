@@ -7,10 +7,12 @@ declare global {
 
 function createPool(): mysql.Pool {
   const env = getDatabaseEnv();
+  const tlsOptions = env.enableTls ? { minVersion: "TLSv1.2" as const } : undefined;
 
   if (env.url) {
     return mysql.createPool({
       uri: env.url,
+      ssl: tlsOptions,
       waitForConnections: true,
       connectionLimit: 10,
       queueLimit: 0,
@@ -23,6 +25,7 @@ function createPool(): mysql.Pool {
     user: env.user,
     password: env.password,
     database: env.database,
+    ssl: tlsOptions,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,

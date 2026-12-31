@@ -5,6 +5,7 @@ export interface DatabaseEnvConfig {
   user: string;
   password: string;
   database: string;
+  enableTls: boolean;
 }
 
 /**
@@ -22,6 +23,7 @@ export function getDatabaseEnv(): DatabaseEnvConfig {
     user: process.env.MYSQL_USER ?? "",
     password: process.env.MYSQL_PASSWORD ?? "",
     database: process.env.MYSQL_DATABASE ?? "sisfor_keluarga",
+    enableTls: process.env.TIDB_ENABLE_SSL?.toLowerCase() === "true",
   };
 }
 
